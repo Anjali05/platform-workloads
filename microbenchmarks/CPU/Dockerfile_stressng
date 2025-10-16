@@ -1,0 +1,37 @@
+# Build stage: compile stress-ng on Ubuntu 22.04
+FROM ubuntu:22.04 AS build
+
+RUN apt-get update && apt-get install -y \
+    build-essential git \ 
+    libacl1-dev zlib1g-dev libbsd-dev libeigen3-dev libcrypt-dev \
+    libjpeg-dev libmpfr-dev libgmp-dev libkeyutils-dev \
+    libapparmor-dev apparmor libaio-dev libcap-dev libsctp-dev \
+    libjudy-dev libatomic1 libxxhash-dev \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Clone stress-ng source code and build it with static linking
+RUN git clone https://github.com/ColinIanKing/stress-ng.git /tmp/stress-ng \ 
+ && cd /tmp/stress-ng \ 
+ && git checkout tags/V0.18.12 \
+ && mkdir install-root \ 
+ && rm -rf configs config.h \ 
+ && make -f Makefile.config -j$(nproc) \ 
+ && STATIC=1 make -j$(nproc) \ 
+ && strip stress-ng \ 
+ && make DESTDIR=install-root install
+
+# Final stage: minimal runtime image with stress-ng and script
+FROM ubuntu:22.04
+
+# Copy the compiled stress-ng files from the build stage
+COPY --from=build /tmp/stress-ng/install-root/ /
+
+# Add the external run_fork.sh script to the image
+COPY run_fork.sh /usr/local/bin/run_fork.sh
+COPY run_stressng.sh /usr/local/bin/run_stressng.sh
+
+# Ensure the script has execute permission
+RUN chmod +x /usr/local/bin/run_fork.sh /usr/local/bin/run_stressng.sh
+
+# Default command: start a bash shell (users can override this to run stress-ng)
+CMD ["bash"]

@@ -6,6 +6,7 @@ A collection of workloads for performance evaluation across different container 
 
 - **[☁️ Cloud Workloads](#cloud-workloads)** - Full-scale application workloads (Hadoop, Spark, Cassandra, NGINX, etc.)
 - **[⚡ FaaS Workloads](#faas-workloads)** - Function-as-a-Service workloads
+- **[🔬 Microbenchmarks](#microbenchmarks)** - Low-level system performance microbenchmarks
 
 ---
 
@@ -100,6 +101,50 @@ See individual workload directories for specific instructions.
 
 ---
 
+## 🔬 Microbenchmarks
+
+Low-level system performance microbenchmarks for detailed performance analysis.
+
+### 🚀 Quick Start
+
+Build and run individual microbenchmarks:
+
+```bash
+cd microbenchmarks/<benchmark_name>
+docker build -t <benchmark_name>_micro .
+```
+
+### 🔧 Available Microbenchmarks
+
+#### 💻 [CPU](microbenchmarks/CPU/README.md)
+CPU-intensive workloads using Sysbench prime number computation and stress-ng.
+
+#### 💾 [Memory](microbenchmarks/memory/README.md)
+Memory allocation and access pattern benchmarks with configurable allocation patterns.
+
+#### 📁 [File Metadata](microbenchmarks/file_metadata/README.md)
+File system metadata operations using FileBench (create, delete, list operations).
+
+### 🎯 How to Run Individual Microbenchmarks
+
+Each microbenchmark can be run independently:
+
+```bash
+# Example: Run CPU microbenchmark
+cd microbenchmarks/CPU
+docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m sysbench_micro
+docker exec -itd worker /app/run_sysbench.sh 1 20000 1 300
+
+# Example: Run memory microbenchmark
+cd microbenchmarks/memory
+docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m mem_micro
+docker exec -itd worker /usr/local/bin/memory.sh --log 21 13 3 2 300
+```
+
+See individual microbenchmark README files for detailed parameters and usage patterns.
+
+---
+
 ## 📁 Repository Structure
 
 ```
@@ -112,13 +157,17 @@ platform-workloads/
 │   ├── graphAnalytics/         # Spark graph processing workload
 │   ├── inMemoryAnalytics/      # Spark MLlib workload
 │   └── mediaStreaming/         # NGINX video streaming workload
-└── faas/                      # Function-as-a-Service workloads
-    ├── build_docker_containers.sh  # Build all FaaS containers
-    ├── setup_datasets.sh       # Extract compressed datasets
-    ├── image_processing/       # Image manipulation functions
-    ├── model_training/         # ML model training functions
-    ├── model_serving/          # ML model inference functions
-    └── video_processing/       # Video processing functions
+├── faas/                      # Function-as-a-Service workloads
+│   ├── build_docker_containers.sh  # Build all FaaS containers
+│   ├── setup_datasets.sh       # Extract compressed datasets
+│   ├── image_processing/       # Image manipulation functions
+│   ├── model_training/         # ML model training functions
+│   ├── model_serving/          # ML model inference functions
+│   └── video_processing/       # Video processing functions
+└── microbenchmarks/           # System performance microbenchmarks
+    ├── CPU/                   # CPU-intensive benchmarks
+    ├── memory/                # Memory allocation benchmarks
+    └── file_metadata/         # File system metadata benchmarks
 ```
 
 ## 🎯 Getting Started
@@ -127,8 +176,13 @@ platform-workloads/
 2. 📁 Choose your workload category:
    - For cloud workloads: `cd cloud-workloads`
    - For FaaS workloads: `cd faas`
+   - For microbenchmarks: `cd microbenchmarks`
 3. ⚙️ Setup datasets:
    - Cloud workloads: `./docker_image_setup.sh`
    - FaaS workloads: `./setup_datasets.sh`
-4. 🔨 Build containers (FaaS only): `./build_docker_containers.sh`
+   - Microbenchmarks: Build individual containers
+4. 🔨 Build containers:
+   - Cloud workloads: Pre-built images (downloaded in step 3)
+   - FaaS workloads: `./build_docker_containers.sh`
+   - Microbenchmarks: `docker build -t <name>_micro .`
 5. 🚀 Run individual workloads as described in their respective README files
