@@ -1,0 +1,12 @@
+numpy>=1.18.0
+pillow
+tensorflow>=2.0.0
+keras-applications>=1.0.8
+h5py>=2.10.0
+opencv-python
+torch 
+scikit-learn 
+joblib
+opencv-python-headless
+
+

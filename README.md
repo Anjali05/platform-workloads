@@ -3,6 +3,74 @@
 <div align="center">
 
 ```
+Container Runtimes & microVMs Performance Evaluation
+    
+    Cloud Workloads    FaaS Workloads    Microbenchmarks
+         │                     │                      │
+    ┌────▼────┐           ┌────▼────┐           ┌─────▼─────┐
+    │ Hadoop  │           │ Lambda  │           │ CPU Bench │
+    │ Spark   │           │ OpenFn  │           │ Memory    │
+    │ Cassand │           │ Knative │           │ Network   │
+    │ NGINX   │           │         │           │    │
+    └─────────┘           └─────────┘           └───────────┘
+         │                     │                      │
+    ┌────▼─────────────────────▼──────────────────────▼────┐
+    │         Docker (runc/runsc) | Firecracker             │
+    │                Platform Support Layer                │
+    └─────────────────────────────────────────────────────┘
+```
+
+*A comprehensive collection of workloads for performance evaluation and stress testing*
+
+</div>
+
+A comprehensive collection of workloads designed for performance evaluation and stress testing across different container runtimes (runc, runsc-kvm) and Firecracker microVMs.
+
+## Workload Categories
+
+This repository contains three main categories of workloads:
+
+- **[Cloud Workloads](#cloud-workloads)** - Full-scale application workloads (Hadoop, Spark, Cassandra, NGINX, etc.)
+- **[FaaS Workloads](#faas-workloads)** - Function-as-a-Service and serverless workloads
+- **Microbenchmarks** - Low-level system and performance microbenchmarks *(coming soon)*
+
+---
+
+## Cloud Workloads
+
+Cloud workloads represent real-world applications and services commonly deployed in cloud environments.
+
+> **Note**: These workloads are adopted from [CloudSuite](https://www.cloudsuite.ch/) and converted to **standalone mode** for our experiments. This means each container includes both the server and client components, eliminating the need for separate multi-container deployments while maintaining the original benchmark characteristics.
+
+### Quick Start
+
+#### Pre-built Docker Images
+
+Use the provided script to download pre-built cloud workload images:
+
+```bash
+# Download all pre-built workload images
+./cloud-workloads/docker_image_setup.sh
+```
+
+This script pulls the following images:
+- `shally05/mygraphanalytics` - Graph analytics with Spark
+- `shally05/mydataserving` - Data serving with Cassandra  
+- `shally05/myinmemoryanalytics` - In-memory analytics with Spark
+- `shally05/mymediastreaming` - Media streaming with NGINX
+- `shally05/data_caching_scaled` - Data caching with Memcached
+- `shally05/mydataanalytics` - Data analytics with Hadoop/Mahout
+
+#### Automated Stress Testing
+
+Run comprehensive stress tests across all cloud workloads:
+
+```bash
+# Execute stress testing script
+./cloud-workloads/stress_cloud_subsystems.sh
+```
+
+```
 🏗️ Container Runtimes & microVMs Performance Evaluation
     
     📊 Cloud Workloads    ⚡ FaaS Workloads    🔬 Microbenchmarks
@@ -31,7 +99,7 @@ A comprehensive collection of workloads designed for performance evaluation and 
 This repository contains three main categories of workloads:
 
 - **[☁️ Cloud Workloads](#cloud-workloads)** - Full-scale application workloads (Hadoop, Spark, Cassandra, NGINX, etc.)
-- **⚡ FaaS Workloads** - Function-as-a-Service and serverless workloads *(coming soon)*
+- **[⚡ FaaS Workloads](#faas-workloads)** - Function-as-a-Service and serverless workloads
 - **🔬 Microbenchmarks** - Low-level system and performance microbenchmarks *(coming soon)*
 
 ---
@@ -178,6 +246,107 @@ Use the tracing script for detailed performance analysis:
 
 ---
 
+## ⚡ FaaS Workloads
+
+Function-as-a-Service workloads designed for serverless computing evaluation and performance testing.
+
+> **📚 Note**: These workloads focus on serverless function execution patterns, including ML model serving, data processing, and media manipulation tasks commonly found in FaaS platforms.
+
+### 🚀 Quick Start
+
+#### Dataset Download
+
+Download additional large datasets from GitHub Releases:
+
+```bash
+# Download large FaaS datasets (supplementary to files in git)
+cd faas
+curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip
+unzip dataset.zip
+```
+
+**Note**: Medium-sized files (~49MB) are included in the repository. The dataset.zip contains additional large files.
+
+#### Build Containers
+
+Build all FaaS workload containers:
+
+```bash
+# Build all FaaS containers
+./build_docker_containers.sh
+```
+
+#### Setup
+
+```bash
+# Setup host environment
+./host_setup.sh
+```
+#### 🏗️ Setup
+
+```bash
+# Setup host environment
+./host_setup.sh
+
+# Build all FaaS containers
+./build_docker_containers.sh
+```
+
+### 🔧 Available FaaS Workloads
+
+#### 🖼️ [Image Processing](faas/image_processing/)
+> 📸 Image manipulation and computer vision functions
+- **Function**: Image filtering, transformations, and analysis
+- **Use Case**: Serverless image processing pipelines
+- **Dataset**: Sample images for processing
+
+#### 🤖 [Model Training](faas/model_training/)
+> 🧠 Machine learning model training on text data
+- **Function**: Logistic regression training on review data
+- **Dataset**: Amazon Fine Food Reviews (50MB, 100MB datasets)
+- **Use Case**: Serverless ML training workflows
+
+#### [Model Serving](faas/model_serving/)
+> Pre-trained model inference serving
+- **Models**: CNN (image classification), RNN (sequence processing), Face Detection
+- **Function**: Real-time model inference
+- **Use Case**: Serverless ML inference APIs
+- **Containers**: `cnn`, `rnn`, `face_detection`
+
+#### 🎬 [Video Processing](faas/video_processing/)
+> 🎥 Video manipulation and encoding functions
+- **Function**: Video format conversion, compression, analysis
+- **Dataset**: Sample video files for processing
+- **Use Case**: Serverless media processing pipelines
+
+### 🏗️ Platform Support
+
+FaaS workloads support:
+- **🐳 Docker Containers** (runc/runsc-kvm)
+- **🔥 Firecracker microVMs**
+- **📊 Performance benchmarking** with stress testing scripts
+
+### 🎯 Usage
+
+#### 🧪 Run Individual Functions
+```bash
+cd faas/image_processing
+./run.sh
+```
+
+#### 🚀 Stress Testing All FaaS Workloads
+```bash
+cd faas
+./stress_subsystem.sh
+```
+
+#### 📊 Performance Tracing
+```bash
+./trace_subsystem.sh
+```
+
+---
+
 ## 📁 Repository Structure
 
 ```
@@ -195,7 +364,19 @@ platform-workloads/
 │   ├── 📈 graphAnalytics/                # Spark graph processing workload
 │   ├── 🧠 inMemoryAnalytics/             # Spark MLlib workload
 │   └── 🎬 mediaStreaming/                # NGINX video streaming workload
-├── ⚡ faas-workloads/                    # Function-as-a-Service workloads (coming soon)
+├── faas/                              # Function-as-a-Service workloads
+│   ├── build_docker_containers.sh      # Build all FaaS containers
+│   ├── stress_subsystem.sh             # FaaS stress testing
+│   ├── trace_subsystem.sh              # FaaS performance tracing
+│   ├── workloads.yaml                  # FaaS workload configurations
+│   ├── image_processing/               # Image manipulation functions
+│   ├── model_training/                 # ML model training functions
+│   ├── model_serving/                  # ML model inference functions
+│   │   ├── cnn/                        # CNN image classification
+│   │   ├── rnn/                        # RNN sequence processing
+│   │   └── face_detection/             # Face detection inference
+│   ├── video_processing/               # Video processing functions
+│   └── dataset/                        # Shared datasets (from GitHub Releases)
 └── 🔬 microbenchmarks/                   # System microbenchmarks (coming soon)
 ```
 
@@ -211,10 +392,17 @@ platform-workloads/
 1. **📥 Clone the repository**
 2. **📁 Choose your workload category**:
    - For cloud workloads: `cd cloud-workloads`
-   - For FaaS workloads: `cd faas-workloads` *(🔜 coming soon)*
+   - For FaaS workloads: `cd faas`
    - For microbenchmarks: `cd microbenchmarks` *(🔜 coming soon)*
-3. **📦 Download pre-built images** (cloud workloads): `./docker_image_setup.sh`
-4. **🧪 Run stress tests** (cloud workloads): `./stress_cloud_subsystems.sh`
+3. **Download datasets**:
+   - Cloud workloads: `./docker_image_setup.sh`
+   - FaaS workloads: `curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip && unzip dataset.zip` (supplementary to files in git)
+4. **Build containers**:
+   - Cloud workloads: Pre-built images (downloaded in step 3)
+   - FaaS workloads: `./build_docker_containers.sh`
+5. **Run stress tests**:
+   - Cloud workloads: `./stress_cloud_subsystems.sh`
+   - FaaS workloads: `./stress_subsystem.sh`
 5. **🔍 Explore individual workloads**: Check each workload's README for details
 
 For detailed workload-specific instructions, parameters, and troubleshooting, refer to the individual README files in each workload directory.

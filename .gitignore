@@ -1,0 +1,237 @@
+# =============================================================================
+# Platform Workloads - .gitignore
+# =============================================================================
+
+# =============================================================================
+# LARGE DATASET FILES (stored in GitHub Releases)
+# =============================================================================
+
+# Cloud Workloads - Data Analytics
+**/data/wiki
+**/data/wiki.gz
+*.wiki
+**/*-job.jar
+**/mahout-examples-*.jar
+
+# Cloud Workloads - Graph Analytics  
+**/twitter-data/edges.csv
+**/twitter-data/edges.csv.gz
+**/host/spark-*.tgz
+**/spark-*.tgz
+
+# Cloud Workloads - In-Memory Analytics
+**/data/ml-latest/
+**/ml-latest.zip
+
+# Cloud Workloads - Media Streaming (downloaded from CloudSuite during build)
+**/videos/*.mp4
+**/VideoSet/
+**/videos/full-*.mp4
+
+# FaaS Workloads - Files stored in GitHub Releases
+faas/dataset/
+# Specific large files that will be committed to git separately:
+# faas/dataset/amzn_fine_food_reviews/reviews100mb.csv (committed to git)
+# faas/model_training/reviews100mb.csv (committed to git)
+# Keep medium files (~49MB) like reviews50mb.csv in git
+
+# Note: Medium files (~49MB) like reviews50mb.csv are kept in git
+
+# =============================================================================
+# BUILD ARTIFACTS & DEPENDENCIES
+# =============================================================================
+
+# Build directories
+**/target/
+**/build/
+**/dist/
+**/.build/
+**/out/
+
+# Docker artifacts
+**/.dockerignore
+**/docker-compose.override.yml
+**/docker-compose.*.yml
+
+# Package managers
+**/node_modules/
+**/vendor/
+**/venv/
+**/env/
+**/.env
+
+# =============================================================================
+# DEVELOPMENT & IDE FILES
+# =============================================================================
+
+# IDE and editor files
+**/.vscode/
+**/.idea/
+**/.vs/
+**/*.swp
+**/*.swo
+**/*.tmp
+**/*~
+**/.sublime-*
+
+# Editor configs (keep project-level configs)
+!/.vscode/settings.json
+!/.vscode/launch.json
+!/.vscode/tasks.json
+
+# =============================================================================
+# LANGUAGE-SPECIFIC CACHE & ARTIFACTS
+# =============================================================================
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+**/.pytest_cache/
+**/.coverage
+**/.tox/
+**/.mypy_cache/
+
+# Java
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+**/*.nar
+**/.gradle/
+
+# Node.js
+**/npm-debug.log*
+**/yarn-debug.log*
+**/yarn-error.log*
+**/.npm
+**/.yarn/
+
+# Go
+**/go.sum
+**/vendor/
+
+# Rust
+**/target/
+**/*.rs.bk
+
+# =============================================================================
+# OPERATING SYSTEM FILES
+# =============================================================================
+
+# macOS
+**/.DS_Store
+**/.AppleDouble
+**/.LSOverride
+**/Icon
+**/.Spotlight-V100
+**/.Trashes
+
+# Windows
+**/Thumbs.db
+**/ehthumbs.db
+**/Desktop.ini
+**/$RECYCLE.BIN/
+
+# Linux
+**/.Trash-*
+**/.nfs*
+
+# =============================================================================
+# LOGS & TEMPORARY FILES
+# =============================================================================
+
+# Log files
+**/*.log
+**/logs/
+**/.logs/
+
+# Temporary files
+**/tmp/
+**/temp/
+**/.tmp/
+**/.temp/
+
+# Backup files
+**/*.bak
+**/*.backup
+**/*.orig
+**/*.swp
+
+# Archive files (unless specifically needed)
+**/*.tar
+**/*.tar.gz
+**/*.tgz
+**/*.zip
+**/*.rar
+**/*.7z
+
+# =============================================================================
+# RUNTIME & CONFIGURATION
+# =============================================================================
+
+# Runtime configuration
+**/.env.local
+**/.env.*.local
+**/config/local.*
+
+# SSL certificates
+**/*.pem
+**/*.key
+**/*.crt
+**/*.p12
+
+# SSH keys
+**/id_rsa
+**/id_dsa
+**/id_ecdsa
+**/id_ed25519
+
+# =============================================================================
+# PROJECT-SPECIFIC EXCLUSIONS
+# =============================================================================
+
+# Stress testing output
+**/stress_output/
+**/trace_output/
+**/benchmark_results/
+
+# Firecracker runtime files
+**/firecracker-v*/
+**/vmlinux*
+**/rootfs*
+
+# Container runtime artifacts
+**/containerd/
+**/runc/
+**/cri-o/
+
+# Performance monitoring
+**/perf.data*
+**/trace.out
+**/profile.out
+
+# =============================================================================
+# EXCEPTION RULES (files to keep despite patterns above)
+# =============================================================================
+
+# Keep important configuration templates
+!**/config/template.*
+!**/config/example.*
+
+# Keep documentation assets
+!**/docs/**/*.png
+!**/docs/**/*.jpg
+!**/docs/**/*.gif
+
+# Keep sample/test data (small files)
+!**/samples/**
+!**/test-data/**
+
+# Keep CI/CD configurations
+!/.github/
+!/.gitlab-ci.yml
+!/.travis.yml
+!/Dockerfile*
+!/docker-compose.yml

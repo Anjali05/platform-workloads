@@ -1,0 +1,71 @@
+
+trasher_container_image: "stress-ng:latest"
+
+tracer_path: "/root/serverless-lock-analysis/scripts/eBPF"
+ssh_key: "/mydisk/firecracker-setup/resources/rootfs.id_rsa"
+stressor_duration: 600
+tracer_time: 900
+workload_duration: 600
+
+
+
+
+fc_setup_path: "/mydisk/firecracker-setup"
+
+
+fc_defaults: &fc_common
+  pin_cpu: 1
+  memory: 1024
+  vcpu_count: 1
+  bandwidth: 0
+
+fc_workload_configs:
+  image_processing:
+    <<: *fc_common
+  video_processing:
+    <<: *fc_common
+  model_training:
+    <<: *fc_common
+  face_detection:
+    <<: *fc_common
+  cnn:
+    <<: *fc_common
+  rnn:
+    <<: *fc_common
+
+fc_stressor_defaults: &fc_stressor_defaults
+  pin_cpu: 1
+  memory: 1024
+  vcpu_count: 7
+  cpusets: "1-7"
+  bandwidth: 0
+
+fc_stressor_configs:
+  fork:
+    <<: *fc_stressor_defaults
+  mem:
+    <<: *fc_stressor_defaults
+    memory: 131072
+  hdd:
+    <<: *fc_stressor_defaults
+  fstat:
+    <<: *fc_stressor_defaults
+  getdent:
+    <<: *fc_stressor_defaults
+
+trasher_sequence:
+  - name: fork 
+    cmd: "stress-ng --fork 200"
+    fc_cmd: "/root/stress-ng/stress-ng --fork 200"
+  - name: mem
+    cmd: "stress-ng --vm 1 --vm-bytes 120G"
+    fc_cmd: "/root/stress-ng/stress-ng --vm 1 --vm-bytes 120G"
+  - name: hdd
+    cmd: "stress-ng --hdd 7 --hdd-bytes 64M"
+    fc_cmd: "/root/stress-ng/stress-ng --hdd 7 --hdd-bytes 64M"
+  - name: fstat
+    cmd: "stress-ng --fstat 14"
+    fc_cmd: "/root/stress-ng/stress-ng --fstat 14"
+  - name: getdent
+    cmd: "stress-ng --getdent 7"
+    fc_cmd: "/root/stress-ng/stress-ng --getdent 7"
