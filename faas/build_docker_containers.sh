@@ -117,5 +117,4 @@ docker images | grep -E "^(image_processing|model_training|video_processing|cnn|
 echo -e "\n📋 Next Steps:"
 echo "   1. Download datasets: curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip && unzip dataset.zip"
 echo "   2. Run individual workloads: cd <workload_dir> && ./run.sh"
-echo "   3. Run stress tests: ./stress_subsystem.sh"
-echo "   4. Run performance tracing: ./trace_subsystem.sh"
+echo "   3. Run all tests: ./run_funcbench.sh"

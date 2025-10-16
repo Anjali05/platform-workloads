@@ -139,22 +139,16 @@ cd model_serving/face_detection
 ## Platform Support
 
 All FaaS workloads support:
-- **🐳 Docker Containers** (runc/runsc-kvm)
-- **🔥 Firecracker microVMs**
-- **📊 Performance benchmarking** with automated stress testing
+- **Docker Containers** (runc/runsc-kvm)
+- **Firecracker microVMs**
+- **Performance benchmarking** with automated testing scripts
 
-## Stress Testing & Performance
+## Testing & Performance
 
-### Run All Workloads (Stress Testing)
+### Run All Workloads
 ```bash
-# Execute comprehensive stress testing across all FaaS workloads
-./stress_subsystem.sh
-```
-
-### Performance Tracing
-```bash
-# Detailed performance analysis and tracing
-./trace_subsystem.sh
+# Execute comprehensive testing across all FaaS workloads
+./run_funcbench.sh
 ```
 
 ### Individual Workload Testing
