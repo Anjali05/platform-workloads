@@ -246,26 +246,28 @@ Use the tracing script for detailed performance analysis:
 
 ---
 
-## ⚡ FaaS Workloads
+## FaaS Workloads
 
 Function-as-a-Service workloads designed for serverless computing evaluation and performance testing.
 
-> **📚 Note**: These workloads focus on serverless function execution patterns, including ML model serving, data processing, and media manipulation tasks commonly found in FaaS platforms.
+> **Note**: These workloads are adopted from [FunctionBench](https://github.com/ddps-lab/serverless-faas-workbench) and modified to run locally without downloading dependencies from external servers. This ensures reproducible benchmarking in isolated environments while maintaining the original serverless function characteristics.
 
 ### 🚀 Quick Start
 
-#### Dataset Download
+#### Dataset Setup
 
-Download additional large datasets from GitHub Releases:
+Extract compressed dataset files and optionally download additional data:
 
 ```bash
-# Download large FaaS datasets (supplementary to files in git)
+# Extract compressed datasets included in repository
 cd faas
+./setup_datasets.sh
+
+# Optional: Download additional datasets from GitHub Releases
 curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip
-unzip dataset.zip
 ```
 
-**Note**: Medium-sized files (~49MB) are included in the repository. The dataset.zip contains additional large files.
+**Note**: Large files are compressed as .zip files in the repository. The setup script extracts them automatically.
 
 #### Build Containers
 
@@ -394,9 +396,9 @@ platform-workloads/
    - For cloud workloads: `cd cloud-workloads`
    - For FaaS workloads: `cd faas`
    - For microbenchmarks: `cd microbenchmarks` *(🔜 coming soon)*
-3. **Download datasets**:
+3. **Setup datasets**:
    - Cloud workloads: `./docker_image_setup.sh`
-   - FaaS workloads: `curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip && unzip dataset.zip` (supplementary to files in git)
+   - FaaS workloads: `./setup_datasets.sh` (extracts compressed files from repository)
 4. **Build containers**:
    - Cloud workloads: Pre-built images (downloaded in step 3)
    - FaaS workloads: `./build_docker_containers.sh`

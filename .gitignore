@@ -30,12 +30,10 @@
 
 # FaaS Workloads - Files stored in GitHub Releases
 faas/dataset/
-# Specific large files that will be committed to git separately:
-# faas/dataset/amzn_fine_food_reviews/reviews100mb.csv (committed to git)
-# faas/model_training/reviews100mb.csv (committed to git)
+# Large CSV files are compressed as .zip files and committed directly to git
 # Keep medium files (~49MB) like reviews50mb.csv in git
 
-# Note: Medium files (~49MB) like reviews50mb.csv are kept in git
+# Note: Medium files (~49MB) and compressed large files are kept in git
 
 # =============================================================================
 # BUILD ARTIFACTS & DEPENDENCIES
@@ -235,3 +233,7 @@ faas/dataset/
 !/.travis.yml
 !/Dockerfile*
 !/docker-compose.yml
+
+# Keep FaaS compressed dataset files
+!faas/model_training/*.zip
+!faas/**/*reviews*.zip

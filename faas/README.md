@@ -2,6 +2,8 @@
 
 Function-as-a-Service workloads designed for serverless computing evaluation and performance testing.
 
+> **📚 Note**: These workloads are adopted from [FunctionBench](https://github.com/ddps-lab/serverless-faas-workbench) and modified to run locally without downloading dependencies from external servers. This ensures reproducible benchmarking in isolated environments while maintaining the original serverless function execution patterns.
+
 ## Quick Start
 
 ### 1. Clone Repository
@@ -11,17 +13,24 @@ git clone https://github.com/Anjali05/platform-workloads.git
 cd platform-workloads/faas
 ```
 
-### 2. Download Additional Datasets
+### 2. Setup Datasets
 
-Download large datasets from GitHub Releases:
+Extract compressed dataset files included in the repository:
 
 ```bash
-# Download and extract additional large datasets
-curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip
-unzip dataset.zip
+# Extract compressed datasets (includes model training files)
+./setup_datasets.sh
 ```
 
-**Note**: Medium-sized files (~49MB) are already included in the git repository. The dataset.zip contains additional large files needed for some workloads.
+**Optional**: Download additional datasets from GitHub Releases:
+
+```bash
+# Download and extract additional large datasets (optional)
+curl -L -o dataset.zip https://github.com/Anjali05/platform-workloads/releases/download/faas-v1.0.0/dataset.zip
+# The setup script will offer to extract this if present
+```
+
+**Note**: Large files are stored as compressed .zip files in the repository to comply with GitHub's file size limits. The setup script automatically extracts them to the correct locations.
 
 ### 3. Build All Containers
 
