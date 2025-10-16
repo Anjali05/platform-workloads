@@ -1,0 +1,4 @@
+var videos240p = ["full-240p-00000.mp4","full-240p-00001.mp4","full-240p-00002.mp4","full-240p-00003.mp4","full-240p-00004.mp4","full-240p-00005.mp4","full-240p-00006.mp4","full-240p-00007.mp4","full-240p-00008.mp4","full-240p-00009.mp4"]
+var videos360p = ["full-360p-00000.mp4","full-360p-00001.mp4","full-360p-00002.mp4","full-360p-00003.mp4","full-360p-00004.mp4","full-360p-00005.mp4","full-360p-00006.mp4","full-360p-00007.mp4","full-360p-00008.mp4","full-360p-00009.mp4"]
+var videos480p = ["full-480p-00000.mp4","full-480p-00001.mp4","full-480p-00002.mp4","full-480p-00003.mp4","full-480p-00004.mp4","full-480p-00005.mp4","full-480p-00006.mp4","full-480p-00007.mp4","full-480p-00008.mp4","full-480p-00009.mp4"]
+var videos720p = ["full-720p-00000.mp4","full-720p-00001.mp4","full-720p-00002.mp4","full-720p-00003.mp4","full-720p-00004.mp4","full-720p-00005.mp4","full-720p-00006.mp4","full-720p-00007.mp4","full-720p-00008.mp4","full-720p-00009.mp4"]
