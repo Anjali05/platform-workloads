@@ -27,8 +27,11 @@ docker build -t <benchmark_name>_micro .
 
 ### 🔧 Available Microbenchmarks
 
-#### 💻 [CPU](microbenchmarks/CPU/README.md)
-CPU-intensive workloads using Sysbench prime number computation and stress-ng.
+#### 💻 [CPU](microbenchmarks/cpu/README.md)
+CPU-intensive workloads using Sysbench prime number computation.
+
+#### 🔧 [Stress-ng](microbenchmarks/stress_ng/README.md)
+Comprehensive stress testing tool for CPU, memory, I/O, and system components.
 
 #### 💾 [Memory](microbenchmarks/memory/README.md)
 Memory allocation and access pattern benchmarks with configurable allocation patterns.
@@ -42,9 +45,14 @@ Each microbenchmark can be run independently:
 
 ```bash
 # Example: Run CPU microbenchmark
-cd microbenchmarks/CPU
+cd microbenchmarks/cpu
 docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m sysbench_micro
 docker exec -itd worker /app/run_sysbench.sh 1 20000 1 300
+
+# Example: Run stress-ng microbenchmark
+cd microbenchmarks/stress_ng
+docker run -itd --name="stressng_worker" --runtime=runc --cpuset-cpus=0 --memory=512m stressng_micro
+docker exec -itd stressng_worker /usr/local/bin/run_stressng.sh --stressor cpu --workers 1 cpu.csv 300 --log
 
 # Example: Run memory microbenchmark
 cd microbenchmarks/memory
@@ -168,7 +176,8 @@ platform-workloads/
 │   ├── model_serving/          # ML model inference functions
 │   └── video_processing/       # Video processing functions
 └── microbenchmarks/           # System performance microbenchmarks
-    ├── CPU/                   # CPU-intensive benchmarks
+    ├── cpu/                   # CPU Sysbench benchmarks
+    ├── stress_ng/             # Stress-ng comprehensive testing
     ├── memory/                # Memory allocation benchmarks
     └── file_metadata/         # File system metadata benchmarks
 ```
