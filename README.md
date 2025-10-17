@@ -1,12 +1,102 @@
 # 🚀 Platform Workloads
 
-A collection of workloads for performance evaluation across different container runtimes and microVMs.
+A collection of workloads for performance evaluation across different isolation platforms (linux containers, gVisor and firecracker microVMs).
 
 ## 📁 Workload Categories
 
-- **[☁️ Cloud Workloads](#cloud-workloads)** - Full-scale application workloads (Hadoop, Spark, Cassandra, NGINX, etc.)
+- **[🔬 Microbenchmarks](#microbenchmarks)** - Low-level system performance 
+microbenchmarks
 - **[⚡ FaaS Workloads](#faas-workloads)** - Function-as-a-Service workloads
-- **[🔬 Microbenchmarks](#microbenchmarks)** - Low-level system performance microbenchmarks
+- **[☁️ Cloud Workloads](#cloud-workloads)** - Full-scale application workloads (Hadoop, Spark, Cassandra, NGINX, etc.)
+
+---
+
+
+## 🔬 Microbenchmarks
+
+Low-level system performance microbenchmarks for detailed performance analysis.
+
+### 🚀 Quick Start
+
+Build and run individual microbenchmarks:
+
+```bash
+cd microbenchmarks/<benchmark_name>
+docker build -t <benchmark_name>_micro .
+```
+
+### 🔧 Available Microbenchmarks
+
+#### 💻 [CPU](microbenchmarks/CPU/README.md)
+CPU-intensive workloads using Sysbench prime number computation and stress-ng.
+
+#### 💾 [Memory](microbenchmarks/memory/README.md)
+Memory allocation and access pattern benchmarks with configurable allocation patterns.
+
+#### 📁 [File Metadata](microbenchmarks/file_metadata/README.md)
+File system metadata operations using FileBench (create, delete, list operations).
+
+### 🎯 How to Run Individual Microbenchmarks
+
+Each microbenchmark can be run independently:
+
+```bash
+# Example: Run CPU microbenchmark
+cd microbenchmarks/CPU
+docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m sysbench_micro
+docker exec -itd worker /app/run_sysbench.sh 1 20000 1 300
+
+# Example: Run memory microbenchmark
+cd microbenchmarks/memory
+docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m mem_micro
+docker exec -itd worker /usr/local/bin/memory.sh --log 21 13 3 2 300
+```
+
+See individual microbenchmark README files for detailed parameters and usage patterns.
+
+---
+
+## ⚡ FaaS Workloads
+
+> **📚 Note**: These workloads are adopted from [FunctionBench](https://github.com/ddps-lab/serverless-faas-workbench) and modified to run locally without external dependencies.
+
+Function-as-a-Service workloads for serverless computing evaluation.
+
+### 🚀 Quick Start
+
+Extract datasets and build containers:
+
+```bash
+cd faas
+./setup_datasets.sh
+./build_docker_containers.sh
+```
+
+### 🔧 Available Workloads
+
+#### 🖼️ [Image Processing](faas/image_processing/)
+Image manipulation and computer vision functions.
+
+#### 🤖 [Model Training](faas/model_training/)
+Machine learning model training on text data.
+
+#### 🧠 [Model Serving](faas/model_serving/)
+Pre-trained model inference serving (CNN, RNN, Face Detection).
+
+#### 🎬 [Video Processing](faas/video_processing/)
+Video manipulation and encoding functions.
+
+### 🎯 How to Run Individual Workloads
+
+Each FaaS workload can be run independently:
+
+```bash
+# Example: Run image processing workload
+cd faas/image_processing
+./run.sh
+```
+
+See individual workload directories for specific instructions.
 
 ---
 
@@ -57,93 +147,6 @@ See individual workload README files for specific parameters and instructions.
 
 ---
 
-## ⚡ FaaS Workloads
-
-> **📚 Note**: These workloads are adopted from [FunctionBench](https://github.com/ddps-lab/serverless-faas-workbench) and modified to run locally without external dependencies.
-
-Function-as-a-Service workloads for serverless computing evaluation.
-
-### 🚀 Quick Start
-
-Extract datasets and build containers:
-
-```bash
-cd faas
-./setup_datasets.sh
-./build_docker_containers.sh
-```
-
-### 🔧 Available Workloads
-
-#### 🖼️ [Image Processing](faas/image_processing/)
-Image manipulation and computer vision functions.
-
-#### 🤖 [Model Training](faas/model_training/)
-Machine learning model training on text data.
-
-#### 🧠 [Model Serving](faas/model_serving/)
-Pre-trained model inference serving (CNN, RNN, Face Detection).
-
-#### 🎬 [Video Processing](faas/video_processing/)
-Video manipulation and encoding functions.
-
-### 🎯 How to Run Individual Workloads
-
-Each FaaS workload can be run independently:
-
-```bash
-# Example: Run image processing workload
-cd faas/image_processing
-./run.sh
-```
-
-See individual workload directories for specific instructions.
-
----
-
-## 🔬 Microbenchmarks
-
-Low-level system performance microbenchmarks for detailed performance analysis.
-
-### 🚀 Quick Start
-
-Build and run individual microbenchmarks:
-
-```bash
-cd microbenchmarks/<benchmark_name>
-docker build -t <benchmark_name>_micro .
-```
-
-### 🔧 Available Microbenchmarks
-
-#### 💻 [CPU](microbenchmarks/CPU/README.md)
-CPU-intensive workloads using Sysbench prime number computation and stress-ng.
-
-#### 💾 [Memory](microbenchmarks/memory/README.md)
-Memory allocation and access pattern benchmarks with configurable allocation patterns.
-
-#### 📁 [File Metadata](microbenchmarks/file_metadata/README.md)
-File system metadata operations using FileBench (create, delete, list operations).
-
-### 🎯 How to Run Individual Microbenchmarks
-
-Each microbenchmark can be run independently:
-
-```bash
-# Example: Run CPU microbenchmark
-cd microbenchmarks/CPU
-docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m sysbench_micro
-docker exec -itd worker /app/run_sysbench.sh 1 20000 1 300
-
-# Example: Run memory microbenchmark
-cd microbenchmarks/memory
-docker run -itd --name="worker" --runtime=runc --cpuset-cpus=0 --memory=512m mem_micro
-docker exec -itd worker /usr/local/bin/memory.sh --log 21 13 3 2 300
-```
-
-See individual microbenchmark README files for detailed parameters and usage patterns.
-
----
 
 ## 📁 Repository Structure
 
