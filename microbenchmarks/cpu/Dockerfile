@@ -6,9 +6,11 @@ WORKDIR /app
 
 RUN apt update  && \
     apt-get update && \
-    apt install -y sysbench && \
+    #apt install -y sysbench && \
     apt install -y vim 
 
+# Copy sysbench  into the container
+COPY sysbench /app/
 
 # Copy the script into the container
 COPY container_run_sysbench.sh /app/run_sysbench.sh
