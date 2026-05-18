@@ -1,6 +1,6 @@
 # 🚀 Platform Workloads
 
-A collection of workloads for performance evaluation across different isolation platforms (linux containers, gVisor and firecracker microVMs).
+A collection of workloads to run across different isolation platforms (linux containers, gVisor and firecracker microVMs).
 
 ## 📁 Workload Categories
 
@@ -18,7 +18,7 @@ Low-level system performance microbenchmarks for detailed performance analysis.
 
 ### 🚀 Quick Start
 
-Build and run individual microbenchmarks:
+Build and run individual microbenchmarks for linux containers and gVisor:
 
 ```bash
 cd microbenchmarks/<benchmark_name>
@@ -41,7 +41,7 @@ File system metadata operations using FileBench (create, delete, list operations
 
 ### 🎯 How to Run Individual Microbenchmarks
 
-Each microbenchmark can be run independently:
+Each microbenchmark can be run independently on runc or gVisor(runsc):
 
 ```bash
 # Example: Run CPU microbenchmark
@@ -61,6 +61,7 @@ docker exec -itd worker /usr/local/bin/memory.sh --log 21 13 3 2 300
 ```
 
 See individual microbenchmark README files for detailed parameters and usage patterns.
+For Firecracker microVMs, you will need to copy appropriate binaries and scripts to the microVM and run them directly inside the microVM environment.
 
 ---
 
