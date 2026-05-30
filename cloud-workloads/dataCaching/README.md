@@ -53,6 +53,16 @@ docker exec memcache-server timeout 20 /benchmark.sh --m="RPS" --S=28 --g=0.8 --
 
 ## For Firecracker (fc)
 
+### Building the Firecracker Image
+
+Resize the base image to **16GB**, then boot the VM and follow steps 1–4 below to install the software. Copy the Twitter dataset out of the CloudSuite data-caching client container and place it at `/root/memcached-loadtester-4.0/twitter_dataset/`. Then copy the runtime files:
+
+```bash
+cp fc/start_server.sh /root/start_server.sh
+cp fc/benchmark.sh /root/benchmark.sh
+chmod +x /root/start_server.sh /root/benchmark.sh
+```
+
 ### 1. Install Dependencies
 
 Inside the Firecracker microVM:

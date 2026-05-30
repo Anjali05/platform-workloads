@@ -44,6 +44,26 @@ docker exec worker /root/docker-entrypoint.sh <server_ip> [num_clients] [num_ses
 
 ## For Firecracker (fc)
 
+### Building the Firecracker Image
+
+Resize the base image to **16GB**, then boot the VM and run:
+
+```bash
+# Install nginx, openssl, and build tools
+bash fc/setup.sh
+```
+
+Copy the runtime files into the VM:
+
+```bash
+cp fc/entrypoint.sh /etc/server_entrypoint.sh
+chmod +x /etc/server_entrypoint.sh
+```
+
+Copy the video dataset and client scripts out of the CloudSuite media-streaming containers and place the video files at `/videos/` and the client entrypoint at `/root/docker-entrypoint.sh`.
+
+**Note:** IPv6 must be enabled on the host and microVM.
+
 ### 1. Network Requirements
 
 **IPv6 must be enabled** on the host and microVM (requirement).

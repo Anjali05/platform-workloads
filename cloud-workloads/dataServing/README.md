@@ -40,7 +40,32 @@ docker exec worker ./load.sh 127.0.0.1 10000000 5000 4 4500000
 
 ## For Firecracker (fc)
 
-Copy [fc/hosts](fc/hosts) to `/etc/hosts` in the microVM.
+### Building the Firecracker Image
+
+Resize the base image to **32GB** (Cassandra data requires more space), then boot the VM and run:
+
+```bash
+# Install Java + Cassandra 4.1.0 + YCSB (mirrors commons/cassandra/4.1.0/install.sh)
+bash fc/setup.sh
+```
+
+Copy the runtime files into the VM:
+
+```bash
+cp fc/hosts /etc/hosts
+cp fc/start_server.sh /root/start_server.sh
+cp fc/cleanup.sh /root/cleanup.sh
+cp server/docker-entrypoint.py /root/server-entrypoint.py
+cp client/load.sh /root/load.sh
+chmod +x /root/start_server.sh /root/cleanup.sh /root/server-entrypoint.py /root/load.sh
+```
+
+Update `/etc/hosts` to map the hostname to the microVM IP:
+
+```bash
+sed -i "s/^127\.0\.1\.1.*/# &/" /etc/hosts
+echo "169.254.0.1 $(hostname)" >> /etc/hosts
+```
 
 ### 1. Environment Setup
 

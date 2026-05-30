@@ -51,6 +51,25 @@ docker exec worker /root/run_benchmark.sh /data/ml-latest-small /data/myratings.
 
 ## For Firecracker (fc)
 
+### Building the Firecracker Image
+
+Resize the base image to **16GB**, then boot the VM and install Spark 3.3.2 following [commons/spark/3.3.2/Dockerfile](../commons/spark/3.3.2/Dockerfile). Set `SPARK_HOME=/opt/spark-3.3.2`.
+
+Copy the workload files into the VM:
+
+```bash
+mkdir -p /root/inMemoryAnalytics/data
+cp fc/movielens-als-2.0.jar /root/inMemoryAnalytics/
+cp fc/run_benchmark.sh /root/run_benchmark.sh
+chmod +x /root/run_benchmark.sh
+
+# ml-latest is available from the GitHub release (see Manual File Setup above)
+cp -r <path-to>/ml-latest /root/inMemoryAnalytics/data/
+cp data/myratings.csv /root/inMemoryAnalytics/data/
+```
+
+Set `SPARK_LOCAL_IP=169.254.0.1` in `/etc/environment` or `/etc/profile.d/spark.sh` so it persists across SSH sessions.
+
 ### 1. Environment Setup
 
 Set required Spark environment variable:

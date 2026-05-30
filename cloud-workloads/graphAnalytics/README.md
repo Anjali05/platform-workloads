@@ -60,6 +60,21 @@ docker run -e WORKLOAD_NAME="tc" -e NUM_ITER="1" mygraphanalytics
 
 ## For Firecracker (fc)
 
+### Building the Firecracker Image
+
+Resize the base image to **16GB**, then boot the VM and install Spark 3.3.2 following [commons/spark/3.3.2/Dockerfile](../commons/spark/3.3.2/Dockerfile). Spark should be installed at `/opt/spark-3.3.2`.
+
+Copy the workload files into the VM:
+
+```bash
+# edges.csv is available from the GitHub release (see Manual File Setup above)
+mkdir -p /root/graph-analytics
+cp benchmark/graph-analytics-2.0.jar /root/graph-analytics/
+cp <path-to>/edges.csv /root/graph-analytics/edges.csv
+```
+
+Set `SPARK_LOCAL_IP=169.254.0.1` in `/etc/environment` or `/etc/profile.d/spark.sh` so it persists across SSH sessions.
+
 ### 1. Environment Setup
 
 Set required Spark environment variable:

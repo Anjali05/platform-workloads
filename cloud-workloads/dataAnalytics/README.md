@@ -44,6 +44,31 @@ docker exec test /root/benchmark.sh
 
 ## For Firecracker (fc)
 
+### Building the Firecracker Image
+
+Resize the base image to **16GB**, then boot the VM and run:
+
+```bash
+# Install Java + Hadoop 2.10.2 (mirrors commons/hadoop/2.10.2/Dockerfile)
+bash fc/hadoop_setup.sh
+
+# Download Mahout 14.1, copy benchmark scripts, wiki data (/data/wiki),
+# and categories (/user/categories)
+bash fc/mahout_setup.sh
+```
+
+Copy the wiki dataset out of the CloudSuite data-analytics dataset container and transfer it into the VM at `/data/wiki`. Then copy the runtime files:
+
+```bash
+cp fc/hosts /etc/hosts
+cp fc/benchmark.sh /root/benchmark.sh
+chmod +x /root/benchmark.sh
+```
+
+**Note:** IPv6 must be enabled on the host and microVM.
+
+### Running the Workload
+
 Copy [fc/hosts](fc/hosts) to `/etc/hosts` in the microVM.
 
 In Firecracker:
