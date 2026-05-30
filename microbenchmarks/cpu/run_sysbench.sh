@@ -56,9 +56,9 @@ while true; do
   
   # Run sysbench CPU test
   if [ -n "$output_file" ]; then
-    ./sysbench cpu --cpu-max-prime="$num_primes" --threads="$num_threads" run >> "$output_file"
+    /app/sysbench cpu --cpu-max-prime="$num_primes" --threads="$num_threads" run >> "$output_file"
   else
-    ./sysbench cpu --cpu-max-prime="$num_primes" --threads="$num_threads" --verbosity=0 run
+    /app/sysbench cpu --cpu-max-prime="$num_primes" --threads="$num_threads" --verbosity=0 run
   fi
 done
 

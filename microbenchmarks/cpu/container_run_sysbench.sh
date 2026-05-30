@@ -33,9 +33,9 @@ while true; do
   fi
 
   if [ "$log_enabled" -eq 1 ]; then
-    sysbench cpu --cpu-max-prime="$num_primes" --num-threads="$num_threads" run >&3
+    /app/sysbench cpu --cpu-max-prime="$num_primes" --threads="$num_threads" run >&3
   else
-    sysbench cpu --cpu-max-prime="$num_primes" --num-threads="$num_threads" --verbosity=0 run
+    /app/sysbench cpu --cpu-max-prime="$num_primes" --threads="$num_threads" --verbosity=0 run
   fi
 
   # Optional sleep if you want to add a pause between runs
