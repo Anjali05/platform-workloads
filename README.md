@@ -144,7 +144,7 @@ See individual workload README files for specific parameters and instructions.
 
 ## Firecracker Image Setup
 
-Firecracker (fc) experiments require a pre-built ext4 root filesystem for each workload. Follow the common steps below, then refer to each workload's README for the workload-specific installation steps.
+Firecracker (fc) experiments require a pre-built ext4 root filesystem for each workload. The [firecracker-setup](https://github.com/Anjali05/firecracker-setup) repository contains scripts for booting Firecracker VMs, resizing images, and using chroot to populate images without booting a VM. Follow the common steps below, then refer to each workload's README for the workload-specific installation steps.
 
 ### 1. Get a Base Image
 
@@ -152,25 +152,18 @@ Download a base Ubuntu root filesystem and kernel following the [Firecracker get
 
 ### 2. Resize the Image
 
-Each workload specifies its required image size. Resize with:
+Each workload specifies its required image size. See [firecracker-setup](https://github.com/Anjali05/firecracker-setup) for resize scripts.
 
-```bash
-truncate -s <size>G rootfs.ext4
-e2fsck -f rootfs.ext4
-resize2fs rootfs.ext4
-```
 
 ### 3. Boot and SSH In
 
-Boot the VM following the Firecracker getting-started guide. Copy this repository's `cloud-workloads/` directory into the VM:
-
-```bash
-scp -r cloud-workloads/ root@<vm-ip>:/root/
-```
+Boot the VM using the scripts in [firecracker-setup](https://github.com/Anjali05/firecracker-setup), or use chroot to populate the image directly without booting. 
 
 ### 4. Install Workload Software
 
-Follow the **Building the Firecracker Image** section in each workload's README. The [`cloud-workloads/commons/`](cloud-workloads/commons/) directory contains the Dockerfiles and install scripts that mirror what is installed inside each image (Java, Hadoop, Cassandra, Spark, Memcached).
+- **Cloud workloads**: Follow the **Building the Firecracker Image** section in each workload's README. The [`cloud-workloads/commons/`](cloud-workloads/commons/) directory contains Dockerfiles and install scripts that mirror what is installed inside each image (Java, Hadoop, Cassandra, Spark, Memcached).
+- **Microbenchmarks**: The Dockerfiles and scripts under [`microbenchmarks/`](microbenchmarks/) can be used as a reference to install the required binaries (sysbench, stress-ng, filebench, etc.) inside the root filesystem.
+- **FaaS workloads**: The Dockerfiles and `requirements.txt` files under [`faas/`](faas/) describe the Python dependencies and model files needed to run each function inside the root filesystem.
 
 ---
 
