@@ -142,6 +142,19 @@ See individual workload README files for specific parameters and instructions.
 
 ---
 
+## Datasets
+
+Large datasets for cloud and FaaS workloads are available as GitHub Release assets:
+
+- **[GitHub Releases](https://github.com/Anjali05/platform-workloads/releases)** — pre-packaged datasets for each workload (wiki data, Twitter graph, MovieLens, video files, FaaS datasets, etc.)
+
+Alternatively, datasets can be obtained directly from the sources:
+
+- **Cloud workloads**: [CloudSuite](https://www.cloudsuite.ch/) / [parsa-epfl/cloudsuite](https://github.com/parsa-epfl/cloudsuite)
+- **FaaS workloads**: [FunctionBench](https://github.com/ddps-lab/serverless-faas-workbench)
+
+---
+
 ## Firecracker Image Setup
 
 Firecracker (fc) experiments require a pre-built ext4 root filesystem for each workload. The [firecracker-setup](https://github.com/Anjali05/firecracker-setup) repository contains scripts for booting Firecracker VMs, resizing images, and using chroot to populate images without booting a VM. Follow the common steps below, then refer to each workload's README for the workload-specific installation steps.
@@ -162,8 +175,8 @@ Boot the VM using the scripts in [firecracker-setup](https://github.com/Anjali05
 ### 4. Install Workload Software
 
 - **Cloud workloads**: Follow the **Building the Firecracker Image** section in each workload's README. The [`cloud-workloads/commons/`](cloud-workloads/commons/) directory contains Dockerfiles and install scripts that mirror what is installed inside each image (Java, Hadoop, Cassandra, Spark, Memcached).
-- **Microbenchmarks**: The Dockerfiles and scripts under [`microbenchmarks/`](microbenchmarks/) can be used as a reference to install the required binaries (sysbench, stress-ng, filebench, etc.) inside the root filesystem.
-- **FaaS workloads**: The Dockerfiles and `requirements.txt` files under [`faas/`](faas/) describe the Python dependencies and model files needed to run each function inside the root filesystem.
+- **Microbenchmarks**: The Dockerfiles and scripts under [`microbenchmarks/`](microbenchmarks/) can be used as a reference to install the required binaries (sysbench, stress-ng, filebench, etc.) inside the microVM.
+- **FaaS workloads**: The Dockerfiles and `requirements.txt` files under [`faas/`](faas/) describe the Python dependencies and model files needed to run each function inside the microVM.
 
 ---
 
