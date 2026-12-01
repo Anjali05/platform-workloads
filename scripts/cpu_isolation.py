@@ -29,6 +29,8 @@ STARTUP_TIMEOUT = 120
 IMAGE = "sysbench_micro"
 FC_DIR = USER_HOME/".cache/platform-workloads/firecracker"
 READY = "ISOLATION_BENCHMARK_READY"
+LOG_BEGIN = "ISOLATION_CPU_LOG_BEGIN"
+LOG_END = "ISOLATION_CPU_LOG_END"
 
 # All environments execute the same image's binary and wrapper. Each wrapper
 # iteration is Sysbench's default ten-second test, as in firecracker_cpu.sh.
@@ -80,6 +82,17 @@ def metrics(log):
     }
 
 
+def container_log(console):
+    """Read logs printed by the guest before its private overlay disappears."""
+    begin, end = LOG_BEGIN + "\n", LOG_END + "\n"
+    if console.count(begin) != 1 or console.count(end) != 1:
+        raise RuntimeError("Container did not export its CPU log; inspect console.log")
+    log, marker, _ = console.split(begin, 1)[1].partition(end)
+    if not marker:
+        raise RuntimeError("Incomplete container CPU log; inspect console.log")
+    return log
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     parser.add_argument("--neighbors", default="1", help="Comma-separated counts; baseline 0 is always included")
@@ -122,10 +135,12 @@ class Worker:
             }
             (self.output/"config.json").write_text(json.dumps(config, indent=2)+"\n")
         else:
-            # Store the log on the container disk, just as the guest does. Do
-            # not bind-mount results: this would change the runsc I/O path.
+            # Print the completed log after measurement. gVisor's private
+            # rootfs overlay is not visible to Docker's host-side `docker cp`.
             shell = (f"rm -f /app/cpu.log; echo {READY}; "
-                     f"bash /app/run_sysbench.sh 1 20000 1 {self.seconds}")
+                     f"bash /app/run_sysbench.sh 1 20000 1 {self.seconds}; status=$?; "
+                     f"echo {LOG_BEGIN}; cat /app/cpu.log || exit 1; "
+                     f"echo {LOG_END}; exit \"$status\"")
             self.container = True
             run("docker", "create", "--name", self.name, "--runtime", self.env,
                        "--cpuset-cpus", str(self.cpu), "--memory", "512m",
@@ -158,12 +173,14 @@ class Worker:
                                cwd=self.output, stdout=log, stderr=log)
             status = int((self.output/"status").read_text())
         else:
-            run("docker", "cp", f"{self.name}:/app/cpu.log", self.output/"cpu.log")
             status = int(run("docker", "inspect", "--format", "{{.State.ExitCode}}",
                                     self.name, capture_output=True, text=True).stdout)
             (self.output/"status").write_text(f"{status}\n")
         if status != 0:
             raise RuntimeError(f"Victim benchmark failed: {self.output}")
+        if self.env != "fc":
+            console = (self.output/"console.log").read_text()
+            (self.output/"cpu.log").write_text(container_log(console))
         return metrics((self.output/"cpu.log").read_text())
 
     def close(self):
